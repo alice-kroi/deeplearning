@@ -1,0 +1,26 @@
+[Unit]
+Description=model-server - ML Model Serving Service
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/opt/services/model-server
+ExecStart=/opt/conda/envs/LLM/bin/python -m uvicorn main:app
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=model-server
+
+# 环境变量
+Environment=ENVIRONMENT=production
+Environment=LOG_LEVEL=info
+
+# 安全加固
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/services/model-server /var/log
+
+[Install]
+WantedBy=multi-user.target
